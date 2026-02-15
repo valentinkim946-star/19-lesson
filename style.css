@@ -1,0 +1,103 @@
+.road{
+    position:absolute;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    height: 200px;
+}
+
+.gas{
+    position: relative;
+    top: 30px;
+    left: 30px;
+    width: 100px;
+    transition: 2s;
+}
+
+.gas:active{
+    transform: rotateX(45deg);
+}
+
+.gas:active ~ .car-movenent{
+    animation: linear linear;
+    animation-name: run;
+    animation-duration: 5s;
+}
+
+.scale{
+    position: relative;
+    top: 30px;
+    left: 50px;
+    display: inline-block;
+    width: 30px; 
+    height: 5px;
+    background-color: green;
+}
+
+.gas:active + .scale{
+    height: 100px;
+    transition: 2s
+}
+
+.car-movenent{
+    position: absolute;
+    z-index: 2;
+    bottom: 100px;
+    left:0;
+}
+
+.car-movenent, .car-movenent , .car{
+    width: 300px;
+}
+
+.left-wheel{
+    position: relative;
+    top: -60px;
+    left: 26px;
+}
+
+.right-wheel{
+       position: relative;
+    top: -60px;
+    left: -150px; 
+}
+
+.left-wheel, .right-wheel{
+    width: 55px;
+    animation: aylanish 2s linear infinite;
+
+}
+
+@keyframes aylanish{
+    from{
+        transform: rotate(0deg);
+
+    }
+    to{
+         transform: rotate(360deg);
+    }
+}
+
+@keyframes run{
+    0%{
+        left: 0;
+    }
+
+    48%{
+        -webkit-transform:rotateY(0deg) ;
+    }
+
+    50%{
+        left: calc(100% - 300px);
+        -webkit-transform:rotateY(180deg) ;
+    }
+
+    98%{
+                -webkit-transform:rotateY(180deg) ;
+    }
+
+    100%{
+         left: 0;
+        -webkit-transform:rotateY(0deg) ;
+    }
+}
